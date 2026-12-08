@@ -1,92 +1,454 @@
 <!doctype html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NFSMW BIN Extractor</title>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NFSMW BIN Extractor v3.0 — XuenVibe</title>
 <style>
-:root{color-scheme:dark;--bg:#090e16;--panel:#121c2a;--line:#29394e;--muted:#91a3b9;--text:#edf4ff;--cyan:#57d9ed;--blue:#5795ff;--green:#5bd69d;--red:#ff7777}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 500px at 85% -10%,#17344d 0,transparent 60%),var(--bg);color:var(--text);font:14px/1.5 system-ui,Segoe UI,Arial}.wrap{max-width:1100px;margin:auto;padding:24px 16px 55px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}.brand{font-weight:900;letter-spacing:.05em;display:flex;align-items:center;gap:10px}.mark{background:linear-gradient(135deg,var(--cyan),var(--blue));color:#07121c;border-radius:12px;padding:10px;font-weight:1000}.tag{color:var(--cyan);border:1px solid #28536b;border-radius:30px;padding:6px 10px;font-size:11px}.hero{margin-bottom:23px}.eyebrow{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:.18em}.hero h1{font-size:clamp(34px,6vw,54px);line-height:1.05;margin:8px 0;letter-spacing:-.04em}.hero h1 span{color:var(--cyan)}.hero p{color:var(--muted);max-width:720px}.card{background:linear-gradient(180deg,#142031,#0f1723);border:1px solid var(--line);border-radius:17px;padding:20px;margin-bottom:16px}.card h2{font-size:17px;margin:0 0 4px}.sub{color:var(--muted);font-size:12px;margin:0 0 15px}.drop{border:1.5px dashed #3d5d7b;border-radius:14px;background:#0a1420;padding:25px;text-align:center;cursor:pointer}.drop.drag{border-color:var(--cyan);background:#102638}.drop strong{display:block;font-size:15px}.drop small{color:var(--muted)}.btn{background:linear-gradient(90deg,var(--cyan),#77aaff);color:#06111c;border:0;border-radius:9px;padding:10px 14px;font-weight:850;cursor:pointer}.btn:disabled{opacity:.35;cursor:not-allowed}.btn.secondary{background:#1b2b40;color:#dceaff;border:1px solid #354b65}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.status{padding:10px 12px;background:#0a131e;border:1px solid var(--line);border-radius:10px;color:#b9c9dc;margin-top:12px}.stats{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-top:12px}.stats b{color:var(--text)}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.search{background:#09121d;border:1px solid var(--line);border-radius:9px;color:var(--text);padding:9px 11px;min-width:180px}.tree{margin-top:12px;border:1px solid var(--line);border-radius:12px;overflow:hidden}.treehead,.fileRow{display:grid;grid-template-columns:minmax(0,1fr) 105px 85px;gap:10px;align-items:center;padding:9px 12px}.treehead{background:#0a131e;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.08em}.fileRow{border-top:1px solid #1c2a3b;font-size:13px}.fileRow:hover{background:#162438}.name{display:flex;align-items:center;gap:8px;min-width:0}.name label{overflow-wrap:anywhere}.indent{display:inline-block;flex:none}.kind{color:var(--cyan);font-size:15px;width:18px}.size{color:var(--muted);font-variant-numeric:tabular-nums;font-size:12px}.path{color:#6f849e;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.empty{padding:24px;text-align:center;color:var(--muted)}.note{border-left:3px solid #d9a45c;background:#211b13;color:#dfc8a4;border-radius:0 9px 9px 0;padding:11px 13px;font-size:12px;margin-top:14px}footer{text-align:center;color:#71839a;font-size:11px;margin-top:24px}@media(max-width:600px){.wrap{padding:18px 12px 40px}.card{padding:15px}.treehead,.fileRow{grid-template-columns:minmax(0,1fr) 75px 55px;padding:8px}.tag{display:none}.search{width:100%}}
-</style></head><body><div class="wrap">
-<header class="top"><div class="brand"><div class="mark">MW</div> NFSMW <span style="color:var(--cyan)">TOOLS</span></div><div class="tag">XBOX CLASSIC + 360</div></header>
-<section class="hero"><div class="eyebrow">LOCAL ISO FILE EXPLORER</div><h1>BIN <span>EXTRACTOR</span></h1><p>Buka ISO Xbox, telusuri isi foldernya, pilih file yang dibutuhkan — seperti <b>default.xbe</b>, <b>default.xex</b>, BIN, DAT, tekstur, audio, dan aset game lainnya — lalu unduh pilihanmu sebagai ZIP.</p></section>
-<section class="card"><h2>1. Pilih image game</h2><p class="sub">File dibaca langsung di perangkat. ISO tidak dikirim ke server.</p>
-<div class="drop" id="drop"><div style="font-size:27px;color:var(--cyan)">⇧</div><strong>Tarik ISO ke sini atau pilih dari perangkat</strong><small>Xbox Classic / Xbox 360 · .iso</small><div style="margin-top:14px"><button class="btn" id="browse">Pilih ISO</button></div><input id="file" type="file" accept=".iso,.bin,application/octet-stream" hidden></div>
-<div class="status" id="status">Menunggu file ISO.</div><div class="stats" id="stats"></div></section>
-<section class="card"><div class="toolbar"><div><h2>2. Isi ISO</h2><p class="sub" style="margin:3px 0 0">Centang file atau folder yang ingin diambil.</p></div><input class="search" id="search" placeholder="Cari nama file..."></div>
-<div class="actions"><button class="btn secondary" id="all" disabled>Pilih semua</button><button class="btn secondary" id="none" disabled>Batal pilih</button><button class="btn" id="extract" disabled>Download pilihan ZIP</button></div>
-<div class="tree" id="tree"><div class="empty">Belum ada daftar file. Pilih ISO untuk mulai.</div></div>
-<div class="note"><b>Info kompatibilitas:</b> parser membaca filesystem XDVDFS/XISO dan beberapa offset disc Xbox/Xbox 360. ISO Redump terenkripsi atau layout yang tidak memuat XDVDFS secara langsung mungkin perlu diproses/di-trim dahulu. File besar diproses bertahap dari ISO lokal.</div></section>
-<section class="card" id="logCard"><div class="toolbar"><div><h2>3. Activity log / Debug</h2><p class="sub" style="margin:3px 0 0">Catatan proses untuk dikirim saat ada ISO yang gagal dibaca.</p></div><div class="actions" style="margin:0"><button class="btn" id="sendTelegram">Kirim laporan ke Telegram</button><button class="btn secondary" id="copyLog">Salin log</button><button class="btn secondary" id="saveLog">Download .txt</button><button class="btn secondary" id="clearLog">Bersihkan</button></div></div><pre id="debugLog" style="white-space:pre-wrap;overflow-wrap:anywhere;background:#070d15;border:1px solid var(--line);border-radius:10px;padding:13px;max-height:300px;overflow:auto;color:#a9c1d9;font:11px/1.65 ui-monospace,monospace">[INFO] NFSMW BIN Extractor dimulai.\\n[INFO] Log akan mencatat pemilihan ISO, deteksi filesystem, hasil scan, pilihan file, dan error.</pre></section>
-<footer>NFSMW BIN Extractor · Read-only · Gunakan dump game milik sendiri</footer></div>
+:root{color-scheme:dark;--bg:#080e17;--panel:#111c2a;--line:#2a3b50;--muted:#91a4ba;--text:#edf5ff;--cyan:#59dcef;--blue:#6c9cff;--green:#62d9a1;--red:#ff7b7b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(850px 450px at 85% -10%,#18354c 0,transparent 60%),var(--bg);color:var(--text);font:14px/1.5 system-ui,Arial,sans-serif}
+.wrap{max-width:1100px;margin:auto;padding:22px 15px 50px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}.brand{font-weight:900;letter-spacing:.06em}.mark{display:inline-grid;place-items:center;background:linear-gradient(135deg,var(--cyan),var(--blue));color:#07121d;border-radius:10px;padding:8px 10px;margin-right:8px}.tag{font-size:11px;color:var(--cyan);border:1px solid #28536b;border-radius:20px;padding:5px 9px}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.05;margin:8px 0;letter-spacing:-.04em}h1 span{color:var(--cyan)}.eyebrow{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:.18em}.hero{margin-bottom:22px}.hero p,.sub{color:var(--muted)}.hero p{max-width:750px}.card{background:linear-gradient(180deg,#142133,#0e1723);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:15px}.card h2{font-size:16px;margin:0 0 4px}.sub{font-size:12px;margin:0 0 14px}
+.drop{border:1.5px dashed #3d5d7b;border-radius:13px;background:#0a1420;padding:23px;text-align:center;cursor:pointer}.drop.drag{border-color:var(--cyan);background:#102638}.drop strong{display:block}.drop small{color:var(--muted)}.btn{background:linear-gradient(90deg,var(--cyan),#83aaff);color:#06111c;border:0;border-radius:9px;padding:9px 13px;font-weight:850;cursor:pointer}.btn.secondary{background:#1b2b40;color:#e0edff;border:1px solid #354b65}.btn:disabled{opacity:.35;cursor:not-allowed}
+.status{padding:10px 12px;background:#09131f;border:1px solid var(--line);border-radius:9px;margin-top:12px;color:#c4d5e8;overflow-wrap:anywhere}.stats{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-top:10px}.stats b{color:var(--text)}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.search{background:#09121d;border:1px solid var(--line);border-radius:9px;color:var(--text);padding:9px 11px;min-width:180px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:13px 0}.tree{margin-top:10px;border:1px solid var(--line);border-radius:11px;overflow:auto;max-height:460px;max-height:min(460px,58vh);overscroll-behavior:contain;scrollbar-gutter:stable}.treehead,.item{display:grid;grid-template-columns:minmax(0,1fr) 100px 65px;gap:9px;align-items:center;padding:9px 11px}.treehead{position:sticky;top:0;z-index:3;background:#09131f;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.08em}.item{border-top:1px solid #1d2a3b;font-size:12px}.item:hover{background:#162438}.nm{display:flex;align-items:center;gap:8px;min-width:0}.folder-toggle{width:22px;height:24px;flex:0 0 22px;border:0;border-radius:5px;background:#1b2b40;color:#dcecff;font-size:15px;cursor:pointer;padding:0}.folder-spacer{width:22px;flex:0 0 22px}.folder-item .nm{cursor:default}.folder-toggle:active{background:#28506d}.nm label{overflow-wrap:anywhere}.ico{color:var(--cyan);width:17px;flex:none}.path{font-size:10px;color:#7188a2;overflow-wrap:anywhere}.size{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}.empty{padding:22px;text-align:center;color:var(--muted)}.progress{height:7px;background:#09131f;border-radius:20px;overflow:hidden;margin-top:10px}.progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--blue));transition:width .15s}.note{border-left:3px solid #d9a45c;background:#211b13;color:#dfc8a4;border-radius:0 9px 9px 0;padding:10px 12px;font-size:11px;margin-top:12px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#070d15;border:1px solid var(--line);border-radius:10px;padding:12px;max-height:260px;overflow:auto;color:#a9c1d9;font:11px/1.6 ui-monospace,monospace}footer{text-align:center;color:#71839a;font-size:11px;margin-top:22px}
+@media(max-width:600px){.wrap{padding:16px 10px 35px}.card{padding:13px}.treehead,.item{grid-template-columns:minmax(0,1fr) 68px 48px;padding:8px}.tag{display:none}.search{width:100%}}
+.zr{grid-template-columns:34px 76px 32px minmax(0,1fr) minmax(0,1fr) 62px!important;font-variant-numeric:tabular-nums}.guide ol,.guide ul{padding-left:22px;margin:12px 0;color:#d4e2f1}.guide li{margin:7px 0}.guide p{color:#c4d5e8;line-height:1.65}</style></head>
+<body><div class="wrap">
+<header class="top"><div class="brand"><span class="mark">MW</span>NFSMW <span style="color:var(--cyan)">TOOLS</span></div><div class="tag">XBOX CLASSIC · XDVDFS · v3.0</div></header>
+<section class="hero"><div class="eyebrow">LOCAL ISO FILE EXPLORER</div><h1>BIN <span>EXTRACTOR</span></h1><p>Jelajahi isi ISO Xbox Classic, pilih file atau folder, lalu ekstrak. Pembacaan dilakukan langsung dari file lokal; ISO tidak diunggah ke server.</p></section>
+<section class="card"><h2>Pilih ISO</h2><p class="sub">Dukungan utama: image Xbox Classic dengan filesystem XDVDFS/XISO yang tidak terenkripsi.</p>
+<div class="drop" id="drop"><div style="font-size:25px;color:var(--cyan)">⇧</div><strong>Tekan untuk memilih ISO atau tarik file ke sini</strong><small>.iso / .bin</small><div style="margin-top:12px"><button class="btn" id="browse" type="button">Pilih ISO</button></div><input id="file" type="file" accept=".iso,.bin,application/octet-stream" hidden></div>
+<div class="status" id="status">Menunggu file ISO.</div><div class="progress"><i id="bar"></i></div><div class="stats" id="stats"></div></section>
+<section class="card"><div class="toolbar"><div><h2>Isi ISO</h2><p class="sub" style="margin:3px 0 0">Centang folder untuk memilih semua isinya, atau pilih file satu per satu.</p></div><input class="search" id="search" placeholder="Cari nama, path, hash, atau tipe..."></div>
+<div class="actions"><button class="btn secondary" id="all" disabled>Pilih semua file</button><button class="btn secondary" id="none" disabled>Batal pilih</button><button class="btn" id="extract" disabled>Ekstrak pilihan</button></div>
+<div class="tree" id="tree"><div class="empty">Belum ada ISO yang dibaca.</div></div>
+<div class="note">Catatan: ISO Xbox 360 yang terenkripsi/XGD3 dan image Redump tertentu tidak otomatis didukung oleh parser XDVDFS ini. Untuk memastikan kompatibilitas, pengujian tetap perlu dilakukan dengan ISO milikmu.</div></section>
+<section class="card"><h2>ZDIR (isi arsip game)</h2><p class="sub">Isi ZDIR tampil langsung di daftar atas (folder "ZDIR (isi arsip)"). Tiap entri 24 B: hash nama, nomor ZZDATA, posisi (dalam sektor 2048 B) di ZZDATA itu, sektor kumulatif, ukuran (byte), checksum. Nama dihitung dari hash (djb2, seed -1); yang belum dikenal masuk "(tanpa nama)". Muat daftar nama (satu path per baris, contoh GLOBAL\\GLOBALMEMORYFILE.BIN) untuk mengenali lebih banyak.</p>
+<div class="actions"><button class="btn secondary" id="zdLoad">Baca ulang ZDIR</button><button class="btn secondary" id="zdCsv">Export CSV</button><button class="btn secondary" id="zdNamesBtn">Muat daftar nama (.txt)</button><input id="zdNames" type="file" accept=".txt,.lst,.csv,text/plain" hidden></div>
+<pre id="zdHyp" style="max-height:200px">Belum dibaca.</pre></section>
+<section class="card"><div class="toolbar"><div><h2>Activity log</h2><p class="sub" style="margin:3px 0 0">Simpan log jika ISO gagal dipindai.</p></div><div class="actions" style="margin:0"><button class="btn secondary" id="copyLog">Salin log</button><button class="btn secondary" id="sendTelegram">Kirim ke Telegram</button><button class="btn secondary" id="saveLog">Download .txt</button><button class="btn secondary" id="inspectBin">Analisis BIN (ZDIR)</button><button class="btn secondary" id="saveDebug">Export debug lengkap</button><button class="btn secondary" id="clearLog">Bersihkan</button></div></div><pre id="log">[INFO] NFSMW BIN Extractor siap.</pre></section>
+<section class="card guide">
+<h2>Cara menggunakan</h2>
+<ol>
+<li>Tekan <b>Pilih ISO</b>, lalu pilih file ISO Xbox Classic (.iso atau .bin) dari penyimpanan perangkat.</li>
+<li>Tunggu sampai proses pemindaian selesai. Jumlah file dan folder akan muncul di bagian status.</li>
+<li>Buka folder dengan tombol panah. Gunakan kolom pencarian untuk mencari nama file, path, hash, atau tipe.</li>
+<li>Centang file yang ingin diambil. Centang folder untuk memilih semua file di dalamnya.</li>
+<li>Tekan <b>Ekstrak pilihan</b>. Satu file diunduh apa adanya; beberapa file dikemas jadi ZIP.</li>
+<li>Untuk melihat data arsip game, buka bagian <b>ZDIR (isi arsip)</b> di pohon file. Gunakan <b>Analisis BIN (ZDIR)</b> dan <b>Export debug lengkap</b> jika perlu mengirim hasil pemeriksaan.</li>
+</ol>
+<p class="sub" style="margin:10px 0 0">Di Android, izinkan browser mengakses file dan pastikan ruang penyimpanan cukup. Untuk menghindari browser kehabisan memori, ekstrak data dalam kelompok kecil; satu file yang dipilih diunduh mentah tanpa ZIP; ZIP dibuat tanpa memuat data ke RAM, batasnya 4 GB.</p>
+</section>
+<section class="card guide">
+<h2>Informasi tentang web ini</h2>
+<p>NFSMW BIN Extractor adalah alat berbasis browser untuk membaca struktur image game <b>Need for Speed: Most Wanted</b> pada Xbox Classic. Alat ini membaca file secara lokal di perangkat dan tidak mengunggah ISO ke server.</p>
+<ul>
+<li><b>Filesystem:</b> membaca struktur direktori XDVDFS/XISO yang didukung.</li>
+<li><b>Penjelajahan:</b> menampilkan folder dan file, pencarian, pemilihan banyak file, serta ekspor ke ZIP.</li>
+<li><b>Data arsip:</b> membaca indeks ZDIR dan menampilkan entri yang nama filenya bisa dikenali dari daftar hash bawaan atau daftar nama tambahan.</li>
+<li><b>Diagnostik:</b> menyediakan activity log, analisis BIN, CSV, dan debug untuk membantu pemeriksaan format.</li>
+</ul>
+<div class="note">Penting: posisi dan ukuran entri ZDIR memakai rumus yang sama dengan pembaca ZDIR di port Android (posisi = kolom 2 × 2048 di dalam ZZDATA, ukuran = kolom 4 dalam byte). Rumus ini dicocokkan otomatis dengan ZDIR dan ZZDATA milikmu (lihat kotak ZDIR); jika ada entri di luar ZZDATA, itu dilaporkan di sana.</div>
+<p class="sub" style="margin:12px 0 0">Dibuat untuk kebutuhan eksplorasi dan modding NFSMW. Credit: XuenVibe.</p>
+</section>
+<footer>NFSMW BIN Extractor · Read-only · Credit: XuenVibe</footer></div>
 <script>
+'use strict';
 const $=id=>document.getElementById(id), SECTOR=2048, MAGIC='MICROSOFT*XBOX*MEDIA';
-let file=null,discOffset=0,root=null,allFiles=[],selected=new Set();
-const fmt=n=>n<1024? n+' B':n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(2)+' MB';
-function status(s){$('status').textContent=s;dbg('STATUS',s)}
-function dbg(level,message){const el=$('debugLog');if(!el)return;const t=new Date().toLocaleString();el.textContent+=`\\n[${t}] [${level}] ${message}`;el.scrollTop=el.scrollHeight}
-$('sendTelegram').onclick=async()=>{const intro='Laporan NFSMW BIN Extractor\\nMohon bantu analisis log berikut:\\n\\n';const report=intro+$('debugLog').textContent;try{await navigator.clipboard.writeText(report);dbg('INFO','Laporan disalin. Membuka Telegram @Idcnowww.');window.open('https://t.me/Idcnowww','_blank','noopener');status('Laporan disalin. Tempel (paste) ke chat Telegram yang terbuka lalu kirim.');}catch(e){dbg('WARN','Clipboard gagal: '+e.message);window.open('https://t.me/Idcnowww','_blank','noopener');status('Telegram dibuka. Salin log dengan tombol Salin log, lalu tempel ke chat.');}};
-$('copyLog').onclick=async()=>{try{await navigator.clipboard.writeText($('debugLog').textContent);status('Log berhasil disalin.')}catch(e){status('Clipboard tidak tersedia; gunakan Download .txt.');dbg('WARN','Clipboard gagal: '+e.message)}};
-$('saveLog').onclick=()=>{const blob=new Blob([$('debugLog').textContent],{type:'text/plain'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='nfsmw-bin-extractor-log.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);dbg('INFO','Log diunduh oleh pengguna.')};
-$('clearLog').onclick=()=>{$('debugLog').textContent='[INFO] Log dibersihkan oleh pengguna.';dbg('INFO','Logging dilanjutkan.')};
-dbg('INFO','Debug logger siap. Browser: '+navigator.userAgent);
-async function read(off,len){if(off<0||len<0||off+len>file.size)throw Error('Offset di luar ukuran ISO.');return new Uint8Array(await file.slice(off,off+len).arrayBuffer())}
-function u16(a,o){return a[o]|a[o+1]<<8}function u32(a,o){return (a[o]|a[o+1]<<8|a[o+2]<<16|a[o+3]<<24)>>>0}
-async function findVolume(){
- const offsets=[0,0x0FD90000,0x02080000,0x89D80000,2048*32*6192];
- for(const base of offsets){if(base+SECTOR>file.size)continue;const b=await read(base,SECTOR);let m='';for(let i=0;i<20;i++)m+=String.fromCharCode(b[i]);let m2='';for(let i=0x7ec;i<0x7ec+20;i++)m2+=String.fromCharCode(b[i]);if(m===MAGIC&&m2===MAGIC){dbg('DETECT','Signature XDVDFS ditemukan pada byte offset 0x'+base.toString(16)+'. Root sector='+u32(b,0x14)+', root size='+u32(b,0x18)+'.');return {base,sector:u32(b,0x14),size:u32(b,0x18),descriptor:32};}}
- // rebuilt XISO descriptor at byte zero
- const b=await read(0,SECTOR);let m='';for(let i=0;i<20;i++)m+=String.fromCharCode(b[i]);if(m===MAGIC){dbg('DETECT','Signature XDVDFS ditemukan di offset 0. Root sector='+u32(b,0x14)+', root size='+u32(b,0x18)+'.');return {base:0,sector:u32(b,0x14),size:u32(b,0x18),descriptor:0};}
- dbg('ERROR','Signature XDVDFS tidak ditemukan pada offset yang diperiksa.');throw Error('Signature XDVDFS tidak ditemukan. Pastikan ISO adalah image Xbox yang valid dan tidak terenkripsi.');
+let file=null,discOffset=0,files=[],dirs=[],selected=new Set(),busy=false,root=[],scanVisited=0,expandedPaths=new Set(),directoryDebug=[];
+const fmt=n=>n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(2)+' MB';
+const log=(level,msg)=>{const el=$('log');el.textContent+=`\n[${new Date().toLocaleTimeString()}] [${level}] ${msg}`;el.scrollTop=el.scrollHeight};
+function setStatus(s,p){$('status').textContent=s;if(p!==undefined)$('bar').style.width=Math.max(0,Math.min(100,p))+'%'}
+function u16(a,o){return a[o]|(a[o+1]<<8)}
+function u32(a,o){return (a[o]|(a[o+1]<<8)|(a[o+2]<<16)|(a[o+3]<<24))>>>0}
+async function readAt(offset,length){
+ if(!file||!Number.isSafeInteger(offset)||!Number.isSafeInteger(length)||offset<0||length<0||offset+length>file.size)throw Error(`Rentang baca tidak valid: ${offset}+${length}`);
+ return new Uint8Array(await file.slice(offset,offset+length).arrayBuffer());
 }
-function safeName(s){return s.replace(/[\\/]/g,'_').replace(/\.\./g,'_')}
-async function readDir(sector,size,path,depth=0){\n dbg('DIR',`Membaca direktori: ${path||'[ROOT]'} | sector=${sector} | size=${size} | depth=${depth}`);
- if(depth>40)throw Error('Struktur folder terlalu dalam (dibatalkan demi keamanan).');
- const table=await read(discOffset+sector*SECTOR,Math.min(Math.max(size,SECTOR),16*1024*1024));
- if(table.length>=2&&u16(table,0)===0xffff)return [];
- const entries=[],visited=new Set();
- function walk(off){
-  if(!off||off+14>table.length)return;
-  if(visited.has(off))throw Error('Struktur direktori melingkar/rusak.');visited.add(off);
-  const left=u16(table,off),right=u16(table,off+2),start=u32(table,off+4),len=u32(table,off+8),attr=table[off+12],n=table[off+13];
-  const end=off+14+n;if(end>table.length)return;
-  let name='';for(let i=off+14;i<end;i++)name+=String.fromCharCode(table[i]);const entrySize=(14+n+3)&~3;
-  if(name&&name!=='.'&&name!=='..'&&!name.includes('/')&&!name.includes('\\')){
-   const isDir=!!(attr&0x10);entries.push({name:safeName(name),dir:isDir,start,size:len,attr,path:path?path+'/'+safeName(name):safeName(name)});
+async function detectVolume(){
+ // XDVDFS volume descriptor biasanya berada pada sektor 32, dengan magic di byte 0x7EC.
+ const candidates=[0,0x0FD90000,0x02080000,0x18300000,0x89D80000,32*SECTOR*6192];
+ for(const base of [...new Set(candidates)]){
+  if(base+33*SECTOR>file.size)continue;
+  const sector=await readAt(base+32*SECTOR,SECTOR);
+  const sig=new TextDecoder('ascii').decode(sector.slice(0x7EC,0x7EC+20));
+  const direct=new TextDecoder('ascii').decode(sector.slice(0,20));
+  if(sig===MAGIC||direct===MAGIC){
+   const rootSector=u32(sector,0x14),rootSize=u32(sector,0x18);
+   if(rootSize<14||rootSize>64*1024*1024||rootSector*SECTOR+rootSize>file.size-base)continue;
+   log('DETECT',`XDVDFS descriptor pada 0x${(base+32*SECTOR).toString(16)}; root sector=${rootSector}; root size=${rootSize}`);
+   return {base,rootSector,rootSize};
   }
-  if(left)walk(left*4);
-  if(right)walk(right*4);
  }
- walk(0);
- dbg('DIR',`Direktori ${path||'[ROOT]'}: ${entries.length} entri ditemukan.`);for(const e of entries){if(e.dir){e.children=await readDir(e.start,SECTOR,e.path,depth+1);}}
+ // Beberapa image hasil rebuild menaruh descriptor langsung di byte 0.
+ const zero=await readAt(0,SECTOR);
+ if(new TextDecoder('ascii').decode(zero.slice(0,20))===MAGIC){
+  const rootSector=u32(zero,0x14),rootSize=u32(zero,0x18);
+  if(rootSize>=14&&rootSize<=64*1024*1024&&rootSector*SECTOR+rootSize<=file.size)return {base:0,rootSector,rootSize};
+ }
+ throw Error('Signature XDVDFS tidak ditemukan pada offset standar. ISO mungkin bukan Xbox Classic, terenkripsi, atau memakai layout berbeda.');
+}
+function cleanName(s){return s.replace(/[\\/:*?"<>|]/g,'_').replace(/\.\./g,'_').trim()||'unnamed'}
+async function readDirectory(sector,size,path='',depth=0,globalSeen=new Set()){
+ if(depth>64)throw Error('Kedalaman folder melewati batas aman.');
+ if(size<14||size>64*1024*1024)throw Error(`Ukuran tabel direktori tidak masuk akal: ${size}`);
+ const table=await readAt(discOffset+sector*SECTOR,size), entries=[],localSeen=new Set(),stack=[0];
+ const debugDir={path:path||'/',sector,size,nodes:[],rawHex:Array.from(table.slice(0,Math.min(table.length,16384)),b=>b.toString(16).padStart(2,'0')).join(' ')};directoryDebug.push(debugDir);
+ const view=new DataView(table.buffer,table.byteOffset,table.byteLength);
+ while(stack.length){
+  scanVisited++;
+  if((scanVisited & 127)===0){
+   const pct=Math.min(92,20+Math.floor(scanVisited/Math.max(1,scanVisited+stack.length+Math.ceil(size/4096))*72));
+   setStatus(`Memindai ${path||'/'} · ${scanVisited.toLocaleString('id-ID')} entri diperiksa...`,pct);
+   await new Promise(resolve=>setTimeout(resolve,0));
+  }
+  const node=stack.pop(),off=node*4;
+  if(off<0||off+14>table.length)continue;
+  if(localSeen.has(off))continue;localSeen.add(off);
+  const left=view.getUint16(off,true),right=view.getUint16(off+2,true);
+  const start=view.getUint32(off+4,true),length=view.getUint32(off+8,true);
+  const attr=table[off+12],nameLen=table[off+13],end=off+14+nameLen;
+  if(end>table.length)throw Error(`Entri direktori terpotong pada ${path||'/'}`);
+  const raw=new TextDecoder('utf-8').decode(table.slice(off+14,end));
+  const name=cleanName(raw),isDir=!!(attr&0x10);debugDir.nodes.push({offset:off,left,right,start,size:length,attr,nameLen,isDir,rawName:raw});
+  if(raw&&raw!=='.'&&raw!=='..'){
+   const full=path?path+'/'+name:name;
+   const entry={name,path:full,dir:isDir,start,size:length,attr};
+   entries.push(entry);
+   if(isDir){
+    if(!length||start*SECTOR+length>file.size-discOffset)throw Error(`Pointer folder di luar ISO: ${full} (sector ${start}, size ${length})`);
+    const key=`${start}:${length}:${full}`;
+    if(globalSeen.has(key))log('WARN','Folder berulang dilewati: '+full);
+    else{globalSeen.add(key);entry.children=await readDirectory(start,length,full,depth+1,globalSeen);}
+   }else{
+    if(start*SECTOR+length>file.size-discOffset)log('WARN',`File melewati batas image: ${full}`);
+    files.push(entry);
+   }
+  }
+  // Node links are stored as offsets in 4-byte units. Push in reverse to keep traversal deterministic.
+  if(right)stack.push(right);
+  if(left)stack.push(left);
+ }
  return entries;
 }
-function flatten(nodes){for(const n of nodes){if(n.dir)flatten(n.children||[]);else allFiles.push(n)}}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function updateStats(){
+ const bytes=files.reduce((n,f)=>n+f.size,0);
+ $('stats').innerHTML=`<span><b>${files.length}</b> file</span><span><b>${dirs.filter(d=>!d.path.startsWith('ZDIR')).length}</b> folder</span><span><b>${vfiles.length}</b> entri ZDIR</span><span><b>${selected.size}</b> file dipilih</span><span><b>${fmt(bytes)}</b> total data</span>`;
+ $('extract').disabled=!selected.size||busy;
+}
+function collectFiles(node,out=[]){if(node.dir){for(const child of node.children||[])collectFiles(child,out)}else out.push(node);return out}
 function render(){
- const q=$('search').value.trim().toLowerCase();const visible=allFiles.filter(x=>x.path.toLowerCase().includes(q));
- if(!visible.length){$('tree').innerHTML='<div class="empty">Tidak ada file yang cocok.</div>';return}
- let html='<div class="treehead"><div>Nama file / path</div><div>Ukuran</div><div>Pilih</div></div>';
- for(const f of visible){const ext=f.name.includes('.')?f.name.split('.').pop().toLowerCase():'file';const ico=ext==='xbe'||ext==='xex'?'⚙':ext==='bin'?'▧':(['png','dds','bmp','jpg','tga'].includes(ext)?'▧':(['wav','mp3','xma'].includes(ext)?'♫':'▤'));
- html+=`<div class="fileRow"><div class="name"><span class="kind">${ico}</span><div style="min-width:0"><label>${esc(f.name)}</label><div class="path">${esc(f.path)}</div></div></div><div class="size">${fmt(f.size)}</div><div><input type="checkbox" data-path="${escAttr(f.path)}" ${selected.has(f.path)?'checked':''} aria-label="Pilih ${escAttr(f.name)}"></div></div>`}
- $('tree').innerHTML=html;
- $('tree').querySelectorAll('input[type=checkbox]').forEach(c=>c.onchange=()=>{if(c.checked){selected.add(c.dataset.path);dbg('SELECT','Dipilih: '+c.dataset.path)}else{selected.delete(c.dataset.path);dbg('SELECT','Dibatalkan: '+c.dataset.path)}updateStats()});
-}
-function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function escAttr(s){return esc(s)}
-function updateStats(){$('stats').innerHTML=`<span><b>${allFiles.length}</b> file</span><span><b>${selected.size}</b> dipilih</span><span><b>${fmt(allFiles.reduce((a,x)=>a+x.size,0))}</b> total</span>`;$('extract').disabled=!selected.size}
-$('browse').onclick=e=>{e.stopPropagation();$('file').click()};$('drop').onclick=e=>{if(e.target.id!=='browse')$('file').click()};$('file').onchange=e=>load(e.target.files[0]);
-['dragover','dragenter'].forEach(x=>$('drop').addEventListener(x,e=>{e.preventDefault();$('drop').classList.add('drag')}));['drop','dragleave'].forEach(x=>$('drop').addEventListener(x,e=>{e.preventDefault();$('drop').classList.remove('drag')}));$('drop').addEventListener('drop',e=>load(e.dataTransfer.files[0]));
-async function load(f){if(!f)return;dbg('INPUT',`File dipilih: ${f.name} | ${f.size} bytes | type=${f.type||'unknown'}`);file=f;allFiles=[];selected.clear();$('tree').innerHTML='<div class="empty">Sedang membaca struktur ISO...</div>';status('Mendeteksi filesystem Xbox...');$('all').disabled=$('none').disabled=true;$('extract').disabled=true;
- try{const v=await findVolume();discOffset=v.base;status('Filesystem XDVDFS ditemukan. Membaca direktori...');root=await readDir(v.sector,v.size,'');flatten(root);dbg('SCAN',`Pemindaian selesai: ${allFiles.length} file ditemukan.`);if(!allFiles.length)throw Error('Filesystem ditemukan, tetapi tidak ada file yang dapat ditampilkan.');$('all').disabled=$('none').disabled=false;$('stats').innerHTML=`<span><b>${allFiles.length}</b> file ditemukan</span><span>Offset partisi <b>0x${discOffset.toString(16).toUpperCase()}</b></span><span>ISO <b>${fmt(f.size)}</b></span>`;status('Berhasil membaca '+allFiles.length+' file. Centang item yang ingin diambil.');render();}
- catch(e){dbg('ERROR',e.stack||e.message);status('Gagal membaca ISO: '+e.message);$('tree').innerHTML='<div class="empty">Tidak dapat menampilkan isi image ini.</div>';}}
-$('search').oninput=()=>{render();dbg('FILTER','Pencarian file: '+$('search').value)};$('all').onclick=()=>{allFiles.forEach(f=>selected.add(f.path));dbg('SELECT','Pilih semua: '+selected.size+' file.');render();updateStats()};$('none').onclick=()=>{selected.clear();dbg('SELECT','Semua pilihan dibatalkan.');render();updateStats()};
-function crc32(data){let c=~0;for(let b of data){c^=b;for(let k=0;k<8;k++)c=(c>>>1)^((c&1)?0xedb88320:0)}return (~c)>>>0}
-function le16(n){return [n&255,(n>>>8)&255]}function le32(n){return [n&255,(n>>>8)&255,(n>>>16)&255,(n>>>24)&255]}
-async function makeZip(){
- const chosen=allFiles.filter(f=>selected.has(f.path));dbg('EXTRACT',`Mulai membuat ZIP: ${chosen.length} file.`);let local=[],central=[],offset=0;
- for(let i=0;i<chosen.length;i++){const f=chosen[i];status(`Mengekstrak ${i+1}/${chosen.length}: ${f.path}`);const data=await read(discOffset+f.start*SECTOR,f.size);dbg('EXTRACT',`Dibaca ${f.path} | sector=${f.start} | size=${f.size} bytes`);const name=new TextEncoder().encode(f.path);const crc=crc32(data);
-  const lh=new Uint8Array([...le32(0x04034b50),...le16(20),...le16(0x0800),...le16(0),...le16(0),...le16(0),...le32(crc),...le32(data.length),...le32(data.length),...le16(name.length),...le16(0),...name]);
-  local.push(lh,data);const ch=new Uint8Array([...le32(0x02014b50),...le16(20),...le16(20),...le16(0x0800),...le16(0),...le16(0),...le16(0),...le32(crc),...le32(data.length),...le32(data.length),...le16(name.length),...le16(0),...le16(0),...le16(0),...le16(0),...le32(0),...le32(offset),...name]);
-  central.push(ch);offset+=lh.length+data.length;
+ const q=$('search').value.trim().toLowerCase();
+ const rows=[];
+ function visit(nodes,depth=0){
+  for(const n of nodes||[]){
+   const matches=!q||n.path.toLowerCase().includes(q);
+   if(n.dir){
+    const descendantsMatch=q&&(n.children||[]).some(child=>containsMatch(child,q));
+    if(matches||descendantsMatch)rows.push({n,depth});
+    if(expandedPaths.has(n.path)||q&&descendantsMatch)visit(n.children,depth+1);
+   }else if(matches)rows.push({n,depth});
+  }
  }
- const csize=central.reduce((a,x)=>a+x.length,0),end=new Uint8Array([...le32(0x06054b50),...le16(0),...le16(0),...le16(chosen.length),...le16(chosen.length),...le32(csize),...le32(offset),...le16(0)]);
- const blob=new Blob([...local,...central,end],{type:'application/zip'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=(file.name.replace(/\.iso$/i,'')||'NFSMW')+'_selected.zip';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);dbg('EXTRACT',`ZIP selesai: ${chosen.length} file, ${blob.size} bytes.`);status('Selesai. '+chosen.length+' file dikemas ke ZIP.');
+ function containsMatch(n,q){
+  if(n.path.toLowerCase().includes(q))return true;
+  return n.dir&&(n.children||[]).some(child=>containsMatch(child,q));
+ }
+ visit(root||[]);
+ if(!rows.length){$('tree').innerHTML='<div class="empty">Tidak ada item yang cocok.</div>';return}
+ const cut=rows.length>600;if(cut)rows.length=600;
+ let out='<div class="treehead"><div>Nama / path</div><div>Ukuran</div><div>Pilih</div></div>';
+ for(const {n,depth} of rows){
+  const all=filesOf(n);
+  const checked=n.dir?(all.length>0&&all.every(f=>selected.has(f.path))):selected.has(n.path);
+  const partial=n.dir&&all.some(f=>selected.has(f.path))&&!checked;
+  const isOpen=n.dir&&(expandedPaths.has(n.path)||!!(q&&containsMatch(n,q)));
+  const icon=n.dir?(isOpen?'📂':'📁'):(n.name.toLowerCase().endsWith('.xbe')||n.name.toLowerCase().endsWith('.xex')?'⚙':'▤');
+  const toggle=n.dir?`<button type="button" class="folder-toggle" data-toggle-path="${esc(n.path)}" aria-label="${isOpen?'Tutup':'Buka'} folder ${esc(n.name)}">${isOpen?'▾':'▸'}</button>`:'<span class="folder-spacer"></span>';
+  out+=`<div class="item ${n.dir?'folder-item':'file-item'}"><div class="nm" style="padding-left:${Math.min(depth,12)*13}px">${toggle}<span class="ico">${icon}</span><div style="min-width:0"><label>${esc(n.name)}</label><div class="path">${esc(n.path)}${n.t?' · '+esc(n.t):''}</div></div></div><div class="size">${n.dir?'Folder':fmt(n.size)}</div><div><input type="checkbox" data-path="${esc(n.path)}" data-dir="${n.dir?'1':'0'}" ${checked?'checked':''} ${partial?'data-partial="1"':''} aria-label="Pilih ${esc(n.path)}"></div></div>`;
+ }
+ $('tree').innerHTML=out+(cut?'<div class="empty">Menampilkan 600 baris pertama. Persempit pencarian.</div>':'');
+ $('tree').querySelectorAll('[data-toggle-path]').forEach(btn=>btn.addEventListener('click',()=>{
+  const path=btn.dataset.togglePath;
+  if(expandedPaths.has(path))expandedPaths.delete(path);else expandedPaths.add(path);
+  render();
+ }));
+ $('tree').querySelectorAll('input[type="checkbox"]').forEach(cb=>cb.addEventListener('change',()=>{
+  const path=cb.dataset.path,isDir=cb.dataset.dir==='1';
+  const target=byPath.get(path);
+  if(isDir&&target){for(const f of filesOf(target)){if(cb.checked)selected.add(f.path);else selected.delete(f.path)}}
+  else if(cb.checked)selected.add(path);else selected.delete(path);
+  updateStats();render();
+ }));
+ $('tree').querySelectorAll('input[data-partial="1"]').forEach(cb=>{cb.indeterminate=true});
 }
-$('extract').onclick=async()=>{if(!selected.size)return;$('extract').disabled=true;try{await makeZip()}catch(e){dbg('ERROR',e.stack||e.message);status('Ekstraksi gagal: '+e.message)}finally{$('extract').disabled=false}};
+$('browse').addEventListener('click',e=>{e.stopPropagation();$('file').click()});
+$('drop').addEventListener('click',e=>{if(e.target.id!=='browse')$('file').click()});
+$('file').addEventListener('change',e=>loadISO(e.target.files?.[0]));
+for(const ev of ['dragover','dragenter'])$('drop').addEventListener(ev,e=>{e.preventDefault();$('drop').classList.add('drag')});
+for(const ev of ['dragleave','drop'])$('drop').addEventListener(ev,e=>{e.preventDefault();$('drop').classList.remove('drag')});
+$('drop').addEventListener('drop',e=>loadISO(e.dataTransfer.files?.[0]));
+async function loadISO(f){
+ if(!f||busy)return;busy=true;zdTok++;file=f;files=[];dirs=[];vfiles=[];zd=[];directoryDebug=[];selected.clear();expandedPaths.clear();root=null;
+ $('tree').innerHTML='<div class="empty">Memindai struktur direktori...</div>';
+ $('all').disabled=$('none').disabled=true;$('extract').disabled=true;$('search').value='';
+ setStatus(`Membaca ${f.name} (${fmt(f.size)})...`,2);log('INPUT',`${f.name} | ${f.size} bytes`);
+ try{
+  const v=await detectVolume();discOffset=v.base;setStatus('Filesystem ditemukan. Membaca pohon direktori...',15);
+  root=await readDirectory(v.rootSector,v.rootSize,'',0,new Set());
+  const walkDirs=nodes=>{for(const n of nodes||[])if(n.dir){dirs.push(n);walkDirs(n.children)}};
+  walkDirs(root);reindex();
+  if(!files.length)throw Error('Filesystem terbaca, tetapi tidak ada file yang ditemukan.');
+  setStatus(`Selesai: ${files.length} file ditemukan.`,100);
+  $('all').disabled=$('none').disabled=false;
+  log('SCAN',`${files.length} file dan ${dirs.length} folder ditemukan; offset image 0x${discOffset.toString(16)}`);
+  coverage();render();updateStats();zdirLoad();
+ }catch(err){
+  log('ERROR',err.stack||err.message||String(err));setStatus('Gagal: '+(err.message||err),0);
+  $('tree').innerHTML='<div class="empty">ISO tidak dapat dipindai. Simpan log untuk pemeriksaan.</div>';
+ }finally{busy=false;updateStats()}
+}
+function coverage(){
+ const sz=file.size-discOffset,iv=files.filter(f=>f.size).map(f=>[f.start,f.start+Math.ceil(f.size/SECTOR)]).sort((a,b)=>a[0]-b[0]);
+ let prev=0,gap=0,big=[];for(const [a,b] of iv){if(a>prev){gap+=(a-prev)*SECTOR;if((a-prev)>300)big.push(`${prev}-${a}`)}prev=Math.max(prev,b)}
+ gap+=Math.max(0,sz-prev*SECTOR);
+ const used=files.reduce((n,f)=>n+f.size,0),bins=files.filter(f=>/\.bin$/i.test(f.name)).length;
+ log('COVERAGE',`File XDVDFS mencakup ${(used/sz*100).toFixed(2)}% ISO; area tak terpakai ${fmt(gap)}${big.length?' (celah besar sektor '+big.join(', ')+')':''}.`);
+ if(!big.length)log('INFO',`Struktur XDVDFS lengkap: daftar ${files.length} file ini adalah SEMUA isi filesystem ISO. Aset game ada DI DALAM ${bins} file .BIN (ZDIR.BIN + ZZDATA*.BIN); gunakan "Analisis BIN".`);
+ else log('WARN','Ada celah besar di ISO yang tidak terdaftar di XDVDFS; kirim debug lengkap.');
+}
+const hx=(a,n)=>Array.from(a.slice(0,n),b=>b.toString(16).padStart(2,'0')).join(' ');
+function dl(name,text){const blob=new Blob([text],{type:'text/plain'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000)}
+async function inspectBins(){
+ if(!file||!files.length){setStatus('Pilih ISO dulu sebelum analisis BIN.');return}
+ if(busy)return;busy=true;
+ try{
+  const L=['NFSMW BIN STRUCTURE DEBUG','File: '+file.name,''];
+  const z=files.find(f=>/(^|\/)ZDIR\.BIN$/i.test(f.path));
+  if(z&&z.size>=64){
+   setStatus('Menganalisis ZDIR.BIN...',30);
+   const d=await readAt(discOffset+z.start*SECTOR,z.size),dv=new DataView(d.buffer,d.byteOffset,d.byteLength);
+   L.push(`ZDIR.BIN size=${z.size} sector=${z.start}`,'HEAD 512 B:',hx(d,512),'TAIL 128 B:',hx(d.slice(-128),128),'','KOLOM u32 LE per stride (min/max/naik%/unik):');
+   for(const st of [8,12,16,20,24,32])for(const hd of [0,16]){
+    const n=Math.floor((d.length-hd)/st);if(n<8)continue;
+    for(let c=0;c<st/4;c++){
+     let mn=4294967295,mx=0,up=0;const u=new Set();let pv=0;
+     for(let i=0;i<n;i++){const v=dv.getUint32(hd+i*st+c*4,true);if(v<mn)mn=v;if(v>mx)mx=v;if(v>=pv)up++;pv=v;if(u.size<5000)u.add(v)}
+     L.push(` stride=${st} hdr=${hd} n=${n} kolom=${c} min=${mn} max=${mx} naik=${(up/n*100).toFixed(0)}% unik=${u.size}`);
+    }
+   }
+  }else L.push('ZDIR.BIN tidak ditemukan di ISO.');
+  L.push('','ZZDATA / BIN lain (64 B awal; 64 B pada 1 MB bila ada):');
+  let i=0;const bins=files.filter(f=>/\.bin$/i.test(f.name)&&f.size>0&&!/ZDIR\.BIN$/i.test(f.path));
+  for(const f of bins){
+   setStatus(`Membaca header ${f.path}`,40+(++i/bins.length)*55);
+   const a=await readAt(discOffset+f.start*SECTOR,Math.min(64,f.size));
+   L.push(`${f.path} | ${f.size} B | head: ${hx(a,64)}`);
+   if(f.size>1048640){const b=await readAt(discOffset+f.start*SECTOR+1048576,64);L.push(`   @1MB: ${hx(b,64)}`)}
+  }
+  dl('nfsmw-bin-structure-debug.txt',L.join('\n'));
+  setStatus('Analisis BIN selesai. Kirim nfsmw-bin-structure-debug.txt.',100);log('DEBUG','Analisis ZDIR/ZZDATA diekspor.');
+ }catch(err){log('ERROR',err.stack||err.message);setStatus('Analisis BIN gagal: '+err.message)}
+ finally{busy=false;updateStats()}
+}
+$('inspectBin').addEventListener('click',inspectBins);
+let zd=[],vfiles=[],zdBusy=false,zdHypText='';
+const allFiles=()=>files.concat(vfiles);
+let byPath=new Map(),fileCache=new Map();
+function reindex(){byPath=new Map();fileCache=new Map();for(const f of allFiles())byPath.set(f.path,f);for(const d of dirs)byPath.set(d.path,d)}
+function filesOf(n){if(!n.dir)return [n];let r=fileCache.get(n);if(!r){r=[];for(const c of n.children||[])for(const x of filesOf(c))r.push(x);fileCache.set(n,r)}return r}
+const zdBinF=n=>files.find(f=>new RegExp('(^|/)ZZDATA'+n+'\\.BIN$','i').test(f.path));
+const zdOff=e=>e.v[0]*SECTOR,zdSize=e=>e.v[2],h8=n=>n.toString(16).padStart(8,'0');
+const asc=r=>String.fromCharCode(...Array.from(r,c=>c>31&&c<127?c:46));
+function magic(a){const t=asc(a.slice(0,16));for(const k of ['MVhd','SCHl','JDLZ','COMP','HUFF','RIFF','DDS ','BIKi','XPR0','GEOM','FRPK'])if(t.includes(k))return k;return (a[0]&254)===16&&a[1]===251?'RefPack':''}
+async function zdirLoad(){
+ const z=files.find(f=>/(^|\/)ZDIR\.BIN$/i.test(f.path));
+ if(!z){log('WARN','ZDIR.BIN tidak ada di ISO ini.');return}
+ try{
+  const d=await readAt(discOffset+z.start*SECTOR,z.size),dv=new DataView(d.buffer,d.byteOffset,d.byteLength),n=Math.floor(z.size/24);
+  zd=[];for(let i=0;i<n;i++){const o=i*24;zd.push({i,h:dv.getUint32(o,true),b:dv.getUint32(o+4,true),v:[dv.getUint32(o+8,true),dv.getUint32(o+12,true),dv.getUint32(o+16,true),dv.getUint32(o+20,true)],t:''})}
+  log('ZDIR',`${n} entri dibaca (24 B per entri, sisa ${z.size-n*24} B).`);
+  zdVerify();zdBuild();render();updateStats();zdTypes();
+ }catch(err){log('ERROR','ZDIR: '+(err.message||err))}
+}
+function zdVerify(){
+ const per={};let fit=0,zero=0,out=0;
+ for(const n of new Set(zd.map(e=>e.b)))per[n]={n:0,iv:[],size:(zdBinF(n)||{}).size,cum:new Map()};
+ for(const e of zd){
+  const p=per[e.b],o=zdOff(e),s=zdSize(e);p.n++;
+  if(!s){zero++;continue}
+  if(p.size!==undefined&&o+s<=p.size){fit++;p.iv.push([o,o+s])}else out++;
+  const d=e.v[1]-e.v[0];p.cum.set(d,(p.cum.get(d)||0)+1);
+ }
+ let ov=0;const out2=['Rumus: posisi = kolom2 x 2048 di ZZDATAn, ukuran = kolom4 (byte), seperti CarConverter.Disc.load di port.',''];
+ const nz=fit+out;
+ out2.push(`Entri ${zd.length}: ukuran 0 = ${zero}; muat di ZZDATA = ${fit}/${nz} (${nz?(fit/nz*100).toFixed(1):0}%); di luar ZZDATA = ${out}.`);
+ const ks=Object.keys(per).map(Number).sort((a,b)=>a-b),rows=[];
+ for(const k of ks){const p=per[k];let pe=0,o=0;for(const [x,y] of p.iv.sort((a,b)=>a[0]-b[0])){if(x<pe)o++;pe=Math.max(pe,y)}ov+=o;
+  rows.push(`ZZDATA${k}: ${p.n} entri, tumpang tindih ${o}, selisih kolom3-kolom2 ${p.cum.size<=1?'tetap':p.cum.size+' nilai'}${p.size===undefined?', BIN tidak ada di ISO':''}`)}
+ out2.push(`Tumpang tindih total: ${ov}.`,...rows);
+ zdHypText=out2.join('\n');$('zdHyp').textContent=zdHypText;
+ log('ZDIR',`verifikasi: muat ${fit}/${nz}, di luar ${out}, ukuran 0 ${zero}, tumpang tindih ${ov}.`);
+}
+const ZN=["CARS\\911TURBO\\GEOMETRY.BIN", "CARS\\911TURBO\\TEXTURES.BIN", "CARS\\BMWM3GTR\\GEOMETRY.BIN", "CARS\\BMWM3GTR\\TEXTURES.BIN", "CARS\\BMWM3\\GEOMETRY.BIN", "CARS\\BMWM3\\TEXTURES.BIN", "CARS\\CAMARO\\GEOMETRY.BIN", "CARS\\CAMARO\\TEXTURES.BIN", "CARS\\CARRERAGT\\GEOMETRY.BIN", "CARS\\CARRERAGT\\TEXTURES.BIN", "CARS\\CAYMANS\\GEOMETRY.BIN", "CARS\\CAYMANS\\TEXTURES.BIN", "CARS\\CLK500\\GEOMETRY.BIN", "CARS\\CLK500\\TEXTURES.BIN", "CARS\\COPGHOST\\GEOMETRY.BIN", "CARS\\COPGHOST\\TEXTURES.BIN", "CARS\\COPGTO\\GEOMETRY.BIN", "CARS\\COPGTO\\TEXTURES.BIN", "CARS\\COPHELI\\GEOMETRY.BIN", "CARS\\COPHELI\\TEXTURES.BIN", "CARS\\COPSUV\\GEOMETRY.BIN", "CARS\\COPSUV\\TEXTURES.BIN", "CARS\\CORVETTE\\GEOMETRY.BIN", "CARS\\CORVETTE\\TEXTURES.BIN", "CARS\\ELISE\\GEOMETRY.BIN", "CARS\\ELISE\\TEXTURES.BIN", "CARS\\FORDGT\\GEOMETRY.BIN", "CARS\\FORDGT\\TEXTURES.BIN", "CARS\\GALLARDO\\GEOMETRY.BIN", "CARS\\GALLARDO\\TEXTURES.BIN", "CARS\\GTO\\GEOMETRY.BIN", "CARS\\GTO\\TEXTURES.BIN", "CARS\\IS300\\GEOMETRY.BIN", "CARS\\IS300\\TEXTURES.BIN", "CARS\\LANCEREVO8\\GEOMETRY.BIN", "CARS\\LANCEREVO8\\TEXTURES.BIN", "CARS\\MINIVAN\\GEOMETRY.BIN", "CARS\\MINIVAN\\TEXTURES.BIN", "CARS\\MURCIELAGO\\GEOMETRY.BIN", "CARS\\MURCIELAGO\\TEXTURES.BIN", "CARS\\MUSTANGGT\\GEOMETRY.BIN", "CARS\\MUSTANGGT\\TEXTURES.BIN", "CARS\\PIZZA\\GEOMETRY.BIN", "CARS\\PIZZA\\TEXTURES.BIN", "CARS\\RX7\\GEOMETRY.BIN", "CARS\\RX7\\TEXTURES.BIN", "CARS\\RX8\\GEOMETRY.BIN", "CARS\\RX8\\TEXTURES.BIN", "CARS\\SL500\\GEOMETRY.BIN", "CARS\\SL500\\TEXTURES.BIN", "CARS\\SL65\\GEOMETRY.BIN", "CARS\\SL65\\TEXTURES.BIN", "CARS\\SLR\\GEOMETRY.BIN", "CARS\\SLR\\TEXTURES.BIN", "CARS\\SUPRA\\GEOMETRY.BIN", "CARS\\SUPRA\\TEXTURES.BIN", "CARS\\TAXI\\GEOMETRY.BIN", "CARS\\TAXI\\TEXTURES.BIN", "CARS\\TEXTURES.BIN", "CARS\\VIPER\\GEOMETRY.BIN", "CARS\\VIPER\\TEXTURES.BIN", "CARS\\WHEELS\\GEOMETRY.BIN", "CARS\\WHEELS\\TEXTURES.BIN", "FRONTEND\\FRONTA.BUN", "FRONTEND\\FRONTB.LZC", "FRONTEND\\PLATFORMS\\CAREER_SAFEHOUSE.BIN", "FRONTEND\\PLATFORMS\\CAR_LOT.BIN", "GLOBAL\\ATTRIBUTES.BIN", "GLOBAL\\GLOBALA.BUN", "GLOBAL\\GLOBALB.BUN", "GLOBAL\\GLOBALB.LZC", "GLOBAL\\GLOBALMEMORYFILE.BIN", "LANGUAGES\\ENGLISH.BIN", "SOUND\\FE\\FE_MB.ABK", "TRACKS\\L2RA.BUN", "TRACKS\\STREAML2RA.BUN"];
+const zHash=t=>{let h=0xFFFFFFFF;for(let i=0;i<t.length;i++)h=(Math.imul(h,33)+t.charCodeAt(i))>>>0;return h};
+const zDict=new Map();let zdTok=0;
+function zAddNames(list){let n=0;for(let t of list){t=t.trim().replace(/\//g,'\\').toUpperCase();if(!t)continue;zDict.set(zHash(t),t);n++}return n}
+zAddNames(ZN);
+zAddNames(['GLOBAL\\FE_ATTRIB.BIN']);
+{const cs=new Set(ZN.filter(n=>n.startsWith('CARS\\')).map(n=>n.split('\\')[1]));cs.add('GALLARDO');for(const c of cs)for(const f of ['GEOMETRY','TEXTURES','VINYLS','PREVINYL'])zAddNames(['CARS\\'+c+'\\'+f+'.BIN'])}
+function zdBuild(){
+ root=(root||[]).filter(n=>n.path!=='ZDIR');
+ dirs=dirs.filter(d=>!d.path.startsWith('ZDIR'));
+ [...selected].filter(p=>p.startsWith('ZDIR/')).forEach(p=>selected.delete(p));
+ vfiles=[];const top={name:'ZDIR (isi arsip)',path:'ZDIR',dir:true,start:0,size:0,attr:0x10,children:[]},map={ZDIR:top},used=new Set();
+ const dir=p=>{if(map[p])return map[p];const k=p.lastIndexOf('/'),n={name:p.slice(k+1),path:p,dir:true,start:0,size:0,attr:0x10,children:[]};map[p]=n;dir(p.slice(0,k)).children.push(n);dirs.push(n);return n};
+ let named=0;
+ for(const e of zd){
+  const f=zdBinF(e.b),of=zdOff(e),sz=zdSize(e),nm=zDict.get(e.h),ok=!!f&&sz>0&&of+sz<=f.size;
+  let path;if(nm){named++;path='ZDIR/'+nm.replace(/\\/g,'/')}else path='ZDIR/(tanpa nama)/ZZDATA'+e.b+'/'+h8(e.h)+'.bin';
+  if(used.has(path))path+='_'+e.i;used.add(path);
+  const k=path.lastIndexOf('/'),g=dir(path.slice(0,k));
+  const n={name:path.slice(k+1),path,dir:false,start:0,size:ok?sz:0,abs:ok?discOffset+f.start*SECTOR+of:-1,attr:0x20,t:e.t||''};
+  g.children.push(n);vfiles.push(n);
+ }
+ const srt=x=>{x.children.sort((a,b)=>(b.dir-a.dir)||a.name.localeCompare(b.name));x.children.forEach(c=>c.dir&&srt(c))};srt(top);
+ dirs.push(top);root.push(top);reindex();log('ZDIR',`${named} dari ${zd.length} entri sudah punya nama asli; ${vfiles.filter(n=>n.abs===-1).length} entri tidak bisa dibaca (ukuran 0 atau di luar ZZDATA).`);
+}
+async function zdTypes(){
+ if(!zd.length)return;const tok=++zdTok,arr=zd,census={},jobs=[];
+ try{
+  arr.forEach((e,i)=>{const f=zdBinF(e.b),of=zdOff(e),sz=zdSize(e);e.t='';
+   if(f&&sz>=16&&of+sz<=f.size)jobs.push([i,discOffset+f.start*SECTOR+of]);else{const c=sz?'luar':'kosong';census[c]=(census[c]||0)+1}});
+  for(let k=0;k<jobs.length;k+=64){
+   if(tok!==zdTok)return;
+   const part=jobs.slice(k,k+64),res=await Promise.all(part.map(([i,a])=>readAt(a,16)));
+   res.forEach((r,j)=>{const e=arr[part[j][0]];e.t=magic(r)||'?';if(vfiles[e.i])vfiles[e.i].t=e.t;census[e.t]=(census[e.t]||0)+1});
+   setStatus(`Mendeteksi tipe ZDIR ${Math.min(k+64,jobs.length)}/${jobs.length}...`,(k+64)/jobs.length*100);
+  }
+  if(tok!==zdTok)return;
+  $('zdHyp').textContent=zdHypText+'\n\nSensus tipe: '+JSON.stringify(census)+'\n("?" = tidak dikenali, "luar" = di luar ZZDATA, "kosong" = ukuran 0)';
+  render();updateStats();setStatus(`ZDIR siap: ${arr.length} entri.`,100);
+ }catch(err){log('ERROR','Deteksi tipe: '+(err.message||err))}
+}
+$('zdNamesBtn').addEventListener('click',()=>$('zdNames').click());
+$('zdNames').addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f)return;const n=zAddNames((await f.text()).split(/\r?\n/));e.target.value='';log('ZDIR',`${n} nama dimuat dari ${f.name}.`);if(zd.length){zdBuild();render();updateStats()}});
+$('zdLoad').addEventListener('click',()=>file?zdirLoad():setStatus('Pilih ISO dulu.'));
+$('zdCsv').addEventListener('click',()=>{if(!zd.length)return;dl('zdir-entries.csv','idx,hash,bin,kol2,kol3,kol4,kol5,tipe,nama\n'+zd.map(e=>[e.i,h8(e.h),e.b,...e.v,e.t,zDict.get(e.h)||''].join(',')).join('\n'))});
+
+$('search').addEventListener('input',render);
+$('all').addEventListener('click',()=>{files.forEach(f=>selected.add(f.path));render();updateStats();log('SELECT',`Semua ${files.length} file dipilih`)});
+$('none').addEventListener('click',()=>{selected.clear();render();updateStats();log('SELECT','Pilihan dibersihkan')});
+const CRCT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xedb88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(data){let c=0xffffffff;for(let i=0;i<data.length;i++)c=CRCT[(c^data[i])&255]^(c>>>8);return (c^0xffffffff)>>>0}
+function w16(n){return [n&255,(n>>>8)&255]}function w32(n){return [n&255,(n>>>8)&255,(n>>>16)&255,(n>>>24)&255]}
+const absOf=f=>f.abs!==undefined?f.abs:discOffset+f.start*SECTOR;
+function saveBlob(blob,name,keep){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),keep||600000)}
+async function crcRange(abs,len,label,done,total){
+ let c=0xffffffff;const CH=8*1048576;
+ for(let p=0;p<len;p+=CH){
+  const n=Math.min(CH,len-p),b=new Uint8Array(await file.slice(abs+p,abs+p+n).arrayBuffer());
+  for(let i=0;i<n;i++)c=CRCT[(c^b[i])&255]^(c>>>8);
+  setStatus(`Checksum ${label} · ${fmt(done+p+n)} / ${fmt(total)}`,total?(done+p+n)/total*100:100);
+  await new Promise(r=>setTimeout(r));
+ }
+ return (c^0xffffffff)>>>0;
+}
+async function makeZip(){
+ const chosen=allFiles().filter(f=>selected.has(f.path)&&f.abs!==-1);
+ if(!chosen.length)throw Error('Tidak ada file yang dipilih (entri ZDIR yang tidak terbaca tidak bisa diekstrak).');
+ // satu file: diunduh mentah dari potongan file ISO, tanpa ZIP dan tanpa memuat ke RAM
+ if(chosen.length===1){
+  const f=chosen[0],a=absOf(f);
+  saveBlob(file.slice(a,a+f.size,'application/octet-stream'),f.name);
+  log('EXTRACT',`1 file mentah: ${f.path}; ${fmt(f.size)}.`);setStatus(`Selesai: ${f.name} (${fmt(f.size)}).`,100);return;
+ }
+ if(chosen.length>65535)throw Error('Jumlah file melebihi batas format ZIP klasik.');
+ const total=chosen.reduce((n,f)=>n+f.size,0);
+ if(total>0xFFFFFFFF-chosen.length*1024)throw Error('Pilihan lebih dari 4 GB (batas ZIP klasik). Pecah jadi beberapa kelompok.');
+ if(total>1536*1048576)log('WARN',`Pilihan ${fmt(total)}: ZIP besar, belum tentu bisa diunduh browser perangkatmu. Kalau gagal, ekstrak per kelompok.`);
+ // Stored ZIP. Data tidak disalin ke RAM: tiap file masuk Blob sebagai potongan file ISO (lazy); hanya CRC dihitung per 8 MB.
+ const parts=[],central=[],enc=new TextEncoder();let offset=0,done=0;
+ for(const f of chosen){
+  const a=absOf(f),name=enc.encode(f.path);
+  if(name.length>65535||offset>0xFFFFFFFF)throw Error('File terlalu besar untuk ZIP klasik: '+f.path);
+  const crc=await crcRange(a,f.size,f.name,done,total);done+=f.size;
+  const lh=new Uint8Array([...w32(0x04034b50),...w16(20),...w16(0x0800),...w16(0),...w16(0),...w16(0x21),...w32(crc),...w32(f.size),...w32(f.size),...w16(name.length),...w16(0),...name]);
+  parts.push(lh,file.slice(a,a+f.size));
+  central.push(new Uint8Array([...w32(0x02014b50),...w16(20),...w16(20),...w16(0x0800),...w16(0),...w16(0),...w16(0x21),...w32(crc),...w32(f.size),...w32(f.size),...w16(name.length),...w16(0),...w16(0),...w16(0),...w16(0),...w32(0),...w32(offset),...name]));
+  offset+=lh.length+f.size;
+ }
+ const csize=central.reduce((n,x)=>n+x.length,0);
+ const end=new Uint8Array([...w32(0x06054b50),...w16(0),...w16(0),...w16(chosen.length),...w16(chosen.length),...w32(csize),...w32(offset),...w16(0)]);
+ const blob=new Blob([...parts,...central,end],{type:'application/zip'});
+ saveBlob(blob,(file.name.replace(/\.(iso|bin)$/i,'')||'xbox')+'_extracted.zip');
+ log('EXTRACT',`ZIP selesai: ${chosen.length} file; ${fmt(blob.size)}; metode Store.`);
+ setStatus(`Ekstraksi selesai: ${chosen.length} file (${fmt(blob.size)}).`,100);
+}
+$('extract').addEventListener('click',async()=>{
+ if(busy||!selected.size)return;busy=true;$('extract').disabled=true;
+ try{await makeZip()}catch(err){log('ERROR',err.stack||err.message);setStatus('Ekstraksi gagal: '+err.message)}
+ finally{busy=false;updateStats()}
+});
+$('copyLog').addEventListener('click',async()=>{
+ const text=$('log').textContent;
+ try{
+  if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);setStatus('Log berhasil disalin.');return}
+  throw new Error('Clipboard API tidak tersedia.');
+ }catch(e){
+  try{
+   const ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');
+   ta.style.position='fixed';ta.style.opacity='0';ta.style.left='-9999px';
+   document.body.appendChild(ta);ta.focus();ta.select();ta.setSelectionRange(0,ta.value.length);
+   const ok=document.execCommand('copy');ta.remove();
+   if(ok){setStatus('Log disalin dengan metode kompatibilitas.');return}
+  }catch(fallbackError){log('WARN','Fallback clipboard gagal: '+fallbackError.message)}
+  log('WARN','Clipboard ditolak. Teks log dibuka agar bisa disalin manual.');
+  window.prompt('Clipboard diblokir. Tekan lama teks berikut lalu pilih Salin:',text);
+  setStatus('Clipboard diblokir. Teks log ditampilkan untuk disalin manual.');
+ }
+});
+$('sendTelegram').addEventListener('click',async()=>{
+ const logText=$('log').textContent;
+ // Buka tujuan secara langsung dari klik pengguna agar tidak diblokir popup blocker.
+ window.open('https://t.me/Idcnowww','_blank');
+ try{
+  if(navigator.clipboard&&window.isSecureContext){
+   await navigator.clipboard.writeText(logText);
+   setStatus('Log disalin. Tempel di chat Telegram yang baru dibuka lalu kirim.');
+   log('INFO','Log disalin untuk dikirim ke Telegram @Idcnowww.');
+   return;
+  }
+  throw new Error('Clipboard API tidak tersedia.');
+ }catch(err){
+  try{
+   const ta=document.createElement('textarea');ta.value=logText;ta.setAttribute('readonly','');
+   ta.style.position='fixed';ta.style.opacity='0';ta.style.left='-9999px';
+   document.body.appendChild(ta);ta.focus();ta.select();ta.setSelectionRange(0,ta.value.length);
+   const ok=document.execCommand('copy');ta.remove();
+   if(ok){setStatus('Log disalin. Tempel di chat Telegram yang baru dibuka lalu kirim.');return}
+  }catch(fallbackError){}
+  window.prompt('Salin log ini, lalu tempel ke Telegram @Idcnowww:',logText);
+  setStatus('Salin log dari kotak yang muncul, lalu kirim ke Telegram.');
+ }
+});
+$('saveLog').addEventListener('click',()=>{const blob=new Blob([$('log').textContent],{type:'text/plain'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='nfsmw-extractor-log.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),10000)});
+$('clearLog').addEventListener('click',()=>{$('log').textContent='[INFO] Log dibersihkan.';log('INFO','Logging dilanjutkan.')});
+$('saveDebug').addEventListener('click',()=>{
+ if(!file){setStatus('Pilih ISO dulu sebelum export debug.');return}
+ const lines=['NFSMW XDVDFS FULL DEBUG','File: '+file.name,'File size: '+file.size,'Partition offset: 0x'+discOffset.toString(16),'Scanned entries: '+scanVisited,'Files detected: '+files.length,'Folders detected: '+dirs.length,'Zero-byte files: '+files.filter(f=>f.size===0).length,'','DETECTED FILES:'];
+ for(const f of files)lines.push(`${f.size} B | sector=${f.start} | ${f.path}`);
+ lines.push('','DIRECTORY TABLES:');
+ for(const d of directoryDebug){
+  lines.push('',`DIR ${d.path} | sector=${d.sector} | size=${d.size} | parsed nodes=${d.nodes.length}`);
+  for(const n of d.nodes)lines.push(` node@${n.offset} left=${n.left} right=${n.right} sector=${n.start} size=${n.size} attr=0x${n.attr.toString(16)} nameLen=${n.nameLen} type=${n.isDir?'DIR':'FILE'} name=${JSON.stringify(n.rawName)}`);
+  lines.push(' RAW HEX (first '+Math.min(d.size,16384)+' bytes):',d.rawHex);
+ }
+ const blob=new Blob([lines.join('\n')],{type:'text/plain'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='nfsmw-xdvdfs-full-debug.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);
+ setStatus('Debug lengkap dibuat. Kirim nfsmw-xdvdfs-full-debug.txt.');
+ log('DEBUG','Debug semua folder dan daftar file diekspor.');
+});
+
+log('INFO','NFSMW BIN Extractor siap. Browser: '+navigator.userAgent);
 </script></body></html>
