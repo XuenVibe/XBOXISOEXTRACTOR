@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NFSMW BIN Extractor v3.0 — XuenVibe</title>
+<title>NFSMW BIN Extractor Experimental — XuenVibe</title>
 <style>
 :root{color-scheme:dark;--bg:#080e17;--panel:#111c2a;--line:#2a3b50;--muted:#91a4ba;--text:#edf5ff;--cyan:#59dcef;--blue:#6c9cff;--green:#62d9a1;--red:#ff7b7b}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(850px 450px at 85% -10%,#18354c 0,transparent 60%),var(--bg);color:var(--text);font:14px/1.5 system-ui,Arial,sans-serif}
@@ -13,19 +13,19 @@ h1{font-size:clamp(34px,6vw,52px);line-height:1.05;margin:8px 0;letter-spacing:-
 @media(max-width:600px){.wrap{padding:16px 10px 35px}.card{padding:13px}.treehead,.item{grid-template-columns:minmax(0,1fr) 68px 48px;padding:8px}.tag{display:none}.search{width:100%}}
 .zr{grid-template-columns:34px 76px 32px minmax(0,1fr) minmax(0,1fr) 62px!important;font-variant-numeric:tabular-nums}.guide ol,.guide ul{padding-left:22px;margin:12px 0;color:#d4e2f1}.guide li{margin:7px 0}.guide p{color:#c4d5e8;line-height:1.65}</style></head>
 <body><div class="wrap">
-<header class="top"><div class="brand"><span class="mark">MW</span>NFSMW <span style="color:var(--cyan)">TOOLS</span></div><div class="tag">XBOX CLASSIC · XDVDFS · v3.0</div></header>
+<header class="top"><div class="brand"><span class="mark">RX</span>NFSMW <span style="color:var(--cyan)">TOOLS</span></div><div class="tag">XBOX CLASSIC · XDVDFS · Experimental</div></header>
 <section class="hero"><div class="eyebrow">LOCAL ISO FILE EXPLORER</div><h1>BIN <span>EXTRACTOR</span></h1><p>Jelajahi isi ISO Xbox Classic, pilih file atau folder, lalu ekstrak. Pembacaan dilakukan langsung dari file lokal; ISO tidak diunggah ke server.</p></section>
 <section class="card"><h2>Pilih ISO</h2><p class="sub">Dukungan utama: image Xbox Classic dengan filesystem XDVDFS/XISO yang tidak terenkripsi.</p>
-<div class="drop" id="drop"><div style="font-size:25px;color:var(--cyan)">⇧</div><strong>Tekan untuk memilih ISO atau tarik file ke sini</strong><small>.iso / .bin</small><div style="margin-top:12px"><button class="btn" id="browse" type="button">Pilih ISO</button></div><input id="file" type="file" accept=".iso,.bin,application/octet-stream" hidden></div>
+<div class="drop" id="drop"><div style="font-size:25px;color:var(--cyan)">⇧</div><strong>Tekan untuk memilih ISO atau tarik file ke sini</strong><small>.iso/.bin</small><div style="margin-top:12px"><button class="btn" id="browse" type="button">Pilih ISO</button></div><input id="file" type="file" accept=".iso,.bin,application/octet-stream" hidden></div>
 <div class="status" id="status">Menunggu file ISO.</div><div class="progress"><i id="bar"></i></div><div class="stats" id="stats"></div></section>
 <section class="card"><div class="toolbar"><div><h2>Isi ISO</h2><p class="sub" style="margin:3px 0 0">Centang folder untuk memilih semua isinya, atau pilih file satu per satu.</p></div><input class="search" id="search" placeholder="Cari nama, path, hash, atau tipe..."></div>
 <div class="actions"><button class="btn secondary" id="all" disabled>Pilih semua file</button><button class="btn secondary" id="none" disabled>Batal pilih</button><button class="btn" id="extract" disabled>Ekstrak pilihan</button></div>
 <div class="tree" id="tree"><div class="empty">Belum ada ISO yang dibaca.</div></div>
 <div class="note">Catatan: ISO Xbox 360 yang terenkripsi/XGD3 dan image Redump tertentu tidak otomatis didukung oleh parser XDVDFS ini. Untuk memastikan kompatibilitas, pengujian tetap perlu dilakukan dengan ISO milikmu.</div></section>
-<section class="card"><h2>ZDIR (isi arsip game)</h2><p class="sub">Isi ZDIR tampil langsung di daftar atas (folder "ZDIR (isi arsip)"). Tiap entri 24 B: hash nama, nomor ZZDATA, posisi (dalam sektor 2048 B) di ZZDATA itu, sektor kumulatif, ukuran (byte), checksum. Nama dihitung dari hash (djb2, seed -1); yang belum dikenal masuk "(tanpa nama)". Muat daftar nama (satu path per baris, contoh GLOBAL\\GLOBALMEMORYFILE.BIN) untuk mengenali lebih banyak.</p>
-<div class="actions"><button class="btn secondary" id="zdLoad">Baca ulang ZDIR</button><button class="btn secondary" id="zdCsv">Export CSV</button><button class="btn secondary" id="zdNamesBtn">Muat daftar nama (.txt)</button><input id="zdNames" type="file" accept=".txt,.lst,.csv,text/plain" hidden></div>
-<pre id="zdHyp" style="max-height:200px">Belum dibaca.</pre></section>
-<section class="card"><div class="toolbar"><div><h2>Activity log</h2><p class="sub" style="margin:3px 0 0">Simpan log jika ISO gagal dipindai.</p></div><div class="actions" style="margin:0"><button class="btn secondary" id="copyLog">Salin log</button><button class="btn secondary" id="sendTelegram">Kirim ke Telegram</button><button class="btn secondary" id="saveLog">Download .txt</button><button class="btn secondary" id="inspectBin">Analisis BIN (ZDIR)</button><button class="btn secondary" id="saveDebug">Export debug lengkap</button><button class="btn secondary" id="clearLog">Bersihkan</button></div></div><pre id="log">[INFO] NFSMW BIN Extractor siap.</pre></section>
+<section class="card"><h2>ZDIR</h2><p class="sub">Isi ZDIR tampil langsung di daftar atas (folder "isi arsip BIN"). Tiap entri 24 B: hash nama, nomor ZZDATA, posisi (dalam sektor 2048 B) di ZZDATA itu, sektor kumulatif, ukuran (byte), checksum. Nama dihitung dari hash (djb2, seed -1); yang belum dikenal masuk "(Noname/Tanpa Nama)". Muat daftar nama (satu path per baris, contoh GLOBAL\\GLOBALMEMORYFILE.BIN) untuk mengenali lebih banyak.</p>
+<div class="actions"><button class="btn secondary" id="zdLoad">Muat ulang ZDIR</button><button class="btn secondary" id="zdCsv">Export CSV</button><button class="btn secondary" id="zdNamesBtn">Muat daftar nama (.txt)</button><input id="zdNames" type="file" accept=".txt,.lst,.csv,text/plain" hidden></div>
+<pre id="zdHyp" style="max-height:200px">Tidak Ada Iso Yang di Upload.</pre></section>
+<section class="card"><div class="toolbar"><div><h2>Activity log</h2><p class="sub" style="margin:3px 0 0">Simpan log jika ISO gagal dipindai/mengalami masalah.</p></div><div class="actions" style="margin:0"><button class="btn secondary" id="copyLog">Salin log</button><button class="btn secondary" id="sendTelegram">Kirim ke Telegram</button><button class="btn secondary" id="saveLog">Logs.txt</button><button class="btn secondary" id="inspectBin">Analisis BIN (ZDIR)</button><button class="btn secondary" id="saveDebug">Export debug</button><button class="btn secondary" id="clearLog">Bersihkan</button></div></div><pre id="log">[INFO] NFSMW BIN Extractor siap.</pre></section>
 <section class="card guide">
 <h2>Cara menggunakan</h2>
 <ol>
